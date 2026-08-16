@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreyas Tandel — Senior Software Engineer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #10161A;
+  --panel: #161E23;
+  --panel-2: #1B242A;
+  --line: #2A353C;
+  --amber: #E3A23D;
+  --amber-dim: #8A6425;
+  --teal: #57ADA5;
+  --text: #EDEAE0;
+  --text-dim: #8FA0A6;
+  --text-faint: #5C6B71;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+::selection{background:var(--amber-dim); color:var(--text);}
+
+a{color:var(--teal); text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+.wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+@media (max-width:640px){.wrap{padding:0 20px;}}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:16px; height:1px;
+  background:var(--amber);
+  display:inline-block;
+}
+
+h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.01em;}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(16,22,26,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  height:64px;
+}
+.brand{
+  font-family:var(--mono); font-size:14px; color:var(--text);
+  display:flex; align-items:center; gap:8px;
+}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--amber); box-shadow:0 0 8px var(--amber);}
+.navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:13px;}
+.navlinks .navlink{color:var(--text-dim); cursor:pointer; user-select:none;}
+.navlinks .navlink:hover{color:var(--amber);}
+.navlinks{display:none;}
+@media (min-width:760px){.navlinks{display:flex;}}
+
+/* ---------- HERO / PIPELINE ---------- */
+header.hero{padding:72px 0 40px;}
+.hero-top{
+  display:grid; grid-template-columns:1fr; gap:20px;
+}
+.hero h1{
+  font-size:clamp(38px, 6vw, 64px);
+  line-height:1.05;
+}
+.hero h1 .accent{color:var(--amber);}
+.hero p.role{
+  font-family:var(--mono); color:var(--teal); font-size:15px; margin-top:14px;
+  letter-spacing:0.02em;
+}
+.hero p.summary{
+  max-width:640px; color:var(--text-dim); margin-top:18px; font-size:16px;
+}
+.hero-links{display:flex; gap:18px; margin-top:26px; flex-wrap:wrap; font-family:var(--mono); font-size:13px;}
+.hero-links a, .hero-links .copy-btn{
+  border:1px solid var(--line); padding:9px 14px; border-radius:4px; color:var(--text);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.hero-links a:hover, .hero-links .copy-btn:hover{border-color:var(--amber); color:var(--amber); text-decoration:none;}
+.copy-btn{cursor:pointer; user-select:none; position:relative;}
+.copy-btn.copied{color:var(--amber) !important; border-color:var(--amber) !important;}
+
+/* pipeline diagram */
+.pipeline-shell{margin-top:56px;}
+.pipeline-label{font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;}
+
+.changelog{border:1px solid var(--line); border-radius:6px; background:var(--panel); overflow:hidden;}
+.cl-entry{
+  display:grid;
+  grid-template-columns:100px 1fr;
+  gap:20px;
+  padding:22px 24px;
+  border-top:1px solid var(--line);
+  cursor:pointer;
+  transition:background 0.15s ease;
+}
+.cl-entry:first-child{border-top:none;}
+.cl-entry:hover{background:var(--panel-2);}
+.cl-version{font-family:var(--mono); font-size:13px; color:var(--amber); padding-top:2px;}
+.cl-version .latest{
+  display:block; font-size:9px; color:var(--teal); margin-top:6px; letter-spacing:0.08em;
+}
+.cl-body .cl-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;}
+.cl-role{font-family:var(--display); font-size:17px; font-weight:600;}
+.cl-org{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+.cl-date{font-family:var(--mono); font-size:11px; color:var(--text-faint); white-space:nowrap;}
+.cl-notes{margin-top:10px; padding-left:0; list-style:none; max-height:0; overflow:hidden; transition:max-height 0.3s ease;}
+.cl-entry.open .cl-notes{max-height:400px; margin-top:12px;}
+.cl-notes li{
+  position:relative; padding-left:18px; margin-bottom:7px; color:var(--text-dim); font-size:13.5px;
+}
+.cl-notes li::before{content:"+"; position:absolute; left:0; color:var(--teal); font-family:var(--mono);}
+.cl-toggle{font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-top:8px;}
+.cl-entry.open .cl-toggle{display:none;}
+
+/* ---------- SECTION SCAFFOLD ---------- */
+section{padding:80px 0;}
+section.alt{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.section-head{margin-bottom:44px;}
+.section-head h2{font-size:clamp(26px,3.4vw,34px); margin-top:10px;}
+
+/* ---------- EXPERIENCE ---------- */
+.job{
+  border:1px solid var(--line);
+  border-left:2px solid var(--amber-dim);
+  border-radius:6px;
+  padding:26px 28px;
+  margin-bottom:18px;
+  background:var(--panel-2);
+  transition:border-color 0.2s ease;
+}
+section.alt .job{background:var(--bg);}
+.job:hover{border-left-color:var(--amber);}
+.job-head{
+  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;
+  margin-bottom:6px;
+}
+.job-title{font-family:var(--display); font-size:19px; font-weight:600;}
+.job-org{color:var(--teal); font-family:var(--mono); font-size:13px;}
+.job-meta{font-family:var(--mono); font-size:12px; color:var(--text-faint); white-space:nowrap;}
+.job ul{margin-top:14px; padding-left:0; list-style:none;}
+.job li{
+  position:relative; padding-left:22px; margin-bottom:10px; color:var(--text-dim); font-size:14.5px;
+}
+.job li::before{
+  content:"→"; position:absolute; left:0; color:var(--amber); font-family:var(--mono);
+}
+.job li .metric{color:var(--text); font-weight:600;}
+
+/* ---------- SKILLS ---------- */
+.skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px;}
+.skill-card{border:1px solid var(--line); border-radius:6px; padding:22px; background:var(--panel-2);}
+section.alt .skill-card{background:var(--bg);}
+.skill-card .cat{font-family:var(--mono); font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px;}
+.chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{
+  font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  border:1px solid var(--line); padding:5px 10px; border-radius:4px;
+}
+
+/* ---------- EDUCATION ---------- */
+.edu-row{display:grid; grid-template-columns:1fr; gap:18px;}
+@media (min-width:700px){.edu-row{grid-template-columns:1fr 1fr;}}
+.edu-card{border:1px solid var(--line); border-radius:6px; padding:24px; background:var(--panel-2);}
+section.alt .edu-card{background:var(--bg);}
+.edu-card .gpa{
+  display:inline-block; margin-top:12px; font-family:var(--mono); font-size:12px;
+  color:var(--amber); border:1px solid var(--amber-dim); padding:3px 9px; border-radius:4px;
+}
+.edu-card h3{font-size:17px; margin-bottom:4px;}
+.edu-card .meta{color:var(--text-faint); font-family:var(--mono); font-size:12px; margin-top:4px;}
+
+/* ---------- PROJECTS (placeholder invite) ---------- */
+.proj-empty{
+  border:1px dashed var(--line); border-radius:6px; padding:38px; text-align:center;
+  color:var(--text-faint); font-family:var(--mono); font-size:13px;
+}
+
+.proj-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+.proj-card{
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:28px;
+  background:var(--panel-2);
+  transition:border-color 0.2s ease, transform 0.2s ease;
+}
+section.alt .proj-card{background:var(--bg);}
+.proj-card:hover{border-color:var(--amber-dim); transform:translateY(-2px);}
+.proj-head{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;}
+.proj-title{font-family:var(--display); font-size:19px; font-weight:600;}
+.proj-tag{
+  font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--amber); border:1px solid var(--amber-dim); padding:3px 8px; border-radius:4px; white-space:nowrap;
+}
+.proj-org{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:16px;}
+.proj-block{margin-bottom:14px;}
+.proj-block .lbl{
+  font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:6px;
+}
+.proj-block p{color:var(--text-dim); font-size:14.5px;}
+.proj-block p .metric{color:var(--text); font-weight:600;}
+.proj-stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+.proj-note{
+  margin-top:28px; padding:16px 18px; border-left:2px solid var(--amber-dim);
+  background:transparent; font-family:var(--mono); font-size:12.5px; color:var(--text-faint);
+}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid; grid-template-columns:1fr; gap:14px; max-width:420px;}
+.contact-row{
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid var(--line); padding-bottom:14px;
+}
+.contact-row .k{font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em;}
+.contact-row .v{font-family:var(--mono); font-size:14px; color:var(--text);}
+
+footer{padding:36px 0; border-top:1px solid var(--line);}
+footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+footer p{font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+
+.reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> shreyas_tandel</div>
+    <div class="navlinks">
+      <span class="navlink" data-target="experience">experience</span>
+      <span class="navlink" data-target="skills">skills</span>
+      <span class="navlink" data-target="education">education</span>
+      <span class="navlink" data-target="projects">projects</span>
+      <span class="navlink" data-target="contact">contact</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="eyebrow">senior_software_engineer.py</div>
+      <h1>Shreyas Tandel architects<br>the <span class="accent">systems</span> behind the product.</h1>
+      <p class="role">Backend Architecture · Distributed Systems · Kubernetes · GenAI Integration</p>
+      <p class="summary">Senior Software Engineer with 5.7 years designing and owning backend systems end to end — from architecture decisions on day one to the automation pipelines that keep them running in production. Currently leading platform automation for IDP workflows at Infrrd; previously built and scaled internal platforms at Telaverge. Master's from BITS Pilani. Based in Bangalore.</p>
+      <div class="hero-links">
+        <span class="copy-btn" data-copy="shreyas.tandel20@gmail.com">✉ email</span>
+        <a href="https://linkedin.com/in/shreyastandel123" target="_blank" rel="noopener">in/ linkedin</a>
+        <span class="copy-btn" data-copy="+91 97376 28696">☎ +91 97376 28696</span>
+      </div>
+    </div>
+
+    <div class="pipeline-shell">
+      <div class="pipeline-label">// career.changelog</div>
+      <div class="changelog">
+
+        <div class="cl-entry open" data-target="#experience">
+          <div class="cl-version">v3.0.0<span class="latest">current</span></div>
+          <div class="cl-body">
+            <div class="cl-head">
+              <div>
+                <div class="cl-role">Senior Software Engineer</div>
+                <div class="cl-org">Infrrd — Bangalore</div>
+              </div>
+              <div class="cl-date">10/2024 — present</div>
+            </div>
+            <ul class="cl-notes">
+              <li>Automated QC review for the IDP platform, cutting mortgage review time from 1 day to 1.5 hours</li>
+              <li>Architected a data matching module, reducing manual effort by 90%</li>
+              <li>Shipped an automated DAG-based mortgage processing pipeline, cutting manual intervention by 80%</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cl-entry" data-target="#experience">
+          <div class="cl-version">v2.0.0</div>
+          <div class="cl-body">
+            <div class="cl-head">
+              <div>
+                <div class="cl-role">Senior Software Engineer (R&amp;D)</div>
+                <div class="cl-org">Telaverge Communications — Bangalore</div>
+              </div>
+              <div class="cl-date">12/2022 — 05/2024</div>
+            </div>
+            <ul class="cl-notes">
+              <li>Shipped core features for Regal, adopted across 5+ engineering teams</li>
+              <li>Designed class/sequence diagrams for machine addition, cutting rework by 30%</li>
+              <li>Containerized and deployed 10+ microservices on Kubernetes using Docker and Helm</li>
+              <li>Built a core state machine in Python managing 10+ business workflows</li>
+              <li>Built a RAG-based document Q&amp;A chatbot, cutting manual lookup effort by 70–85%</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cl-entry" data-target="#experience">
+          <div class="cl-version">v1.0.0</div>
+          <div class="cl-body">
+            <div class="cl-head">
+              <div>
+                <div class="cl-role">Software Engineer (R&amp;D)</div>
+                <div class="cl-org">Telaverge Communications — Bangalore</div>
+              </div>
+              <div class="cl-date">08/2020 — 11/2022</div>
+            </div>
+            <ul class="cl-notes">
+              <li>Validated Kubernetes cluster deployment across 7 machines using Kubespray</li>
+              <li>Developed and tested 20+ RESTful APIs in Python</li>
+              <li>Automated provisioning of 25+ AWS resources via Terraform and Ansible</li>
+              <li>Identified and resolved 30+ critical bugs and performance bottlenecks</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">work_experience</div>
+      <h2>Where the systems got built</h2>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-head">
+        <div>
+          <div class="job-title">Senior Software Engineer</div>
+          <div class="job-org">Infrrd — Bangalore</div>
+        </div>
+        <div class="job-meta">10/2024 — Present</div>
+      </div>
+      <ul>
+        <li>Automated QC review for the IDP platform using class and sequence diagrams, cutting mortgage review time from <span class="metric">1 day to 1.5 hours</span>.</li>
+        <li>Architected a data matching module, improving data accuracy and reducing manual effort by <span class="metric">90%</span>.</li>
+        <li>Implemented TTL-based caching for data matching, reducing matching time by <span class="metric">70%</span> and improving system response time.</li>
+        <li>Architected an automated mortgage processing pipeline using DAG workflows, reducing manual intervention by <span class="metric">80%</span> and accelerating end-to-end loan processing.</li>
+      </ul>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-head">
+        <div>
+          <div class="job-title">Senior Software Engineer (R&amp;D)</div>
+          <div class="job-org">Telaverge Communications — Bangalore</div>
+        </div>
+        <div class="job-meta">12/2022 — 05/2024</div>
+      </div>
+      <ul>
+        <li>Engineered core features for Regal, an automated testing platform streamlining deployment orchestration, test execution, and real-time reporting — used across <span class="metric">5+ engineering teams</span>.</li>
+        <li>Designed class and sequence diagrams for machine addition and infra profile creation, reducing implementation rework by <span class="metric">30%</span>.</li>
+        <li>Executed 5+ POCs to assess new technologies, including a Busy Flag mechanism to prevent concurrent resource conflicts.</li>
+        <li>Containerized and deployed <span class="metric">10+ microservices</span> on Kubernetes using Docker and Helm.</li>
+        <li>Built a core state machine in Python managing 10+ business workflows, improving process reliability.</li>
+        <li>Developed a RAG-based document Q&amp;A chatbot using Python, Flask, and LLMs, reducing manual document lookup effort by <span class="metric">70–85%</span>.</li>
+      </ul>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-head">
+        <div>
+          <div class="job-title">Software Engineer (R&amp;D)</div>
+          <div class="job-org">Telaverge Communications — Bangalore</div>
+        </div>
+        <div class="job-meta">08/2020 — 11/2022</div>
+      </div>
+      <ul>
+        <li>Executed a POC for Kubernetes cluster deployment across 7 machines using Kubespray, validating feasibility before production provisioning.</li>
+        <li>Developed and tested <span class="metric">20+ RESTful APIs</span> using Python and Postman.</li>
+        <li>Automated provisioning of <span class="metric">25+ AWS resources</span> via Terraform and streamlined operations using Ansible.</li>
+        <li>Identified and resolved <span class="metric">30+ critical bugs</span> and performance bottlenecks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">skills.json</div>
+      <h2>The stack</h2>
+    </div>
+    <div class="skill-grid reveal">
+      <div class="skill-card">
+        <div class="cat">Languages &amp; Frameworks</div>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Flask</span>
+          <span class="chip">REST API Design</span><span class="chip">OOP</span><span class="chip">DSA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Infrastructure</div>
+        <div class="chip-row">
+          <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Helm</span>
+          <span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">Grafana</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Data</div>
+        <div class="chip-row">
+          <span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Chroma</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">AI Tooling</div>
+        <div class="chip-row">
+          <span class="chip">LLMs</span><span class="chip">Claude AI</span><span class="chip">GitHub Copilot</span>
+          <span class="chip">ChatGPT</span><span class="chip">Cursor AI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Practices</div>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">Problem Solving</span><span class="chip">Critical Thinking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">education.log</div>
+      <h2>Foundations</h2>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-card">
+        <h3>Birla Institute of Technology and Science, Pilani</h3>
+        <div class="meta">Master's Degree, Design Engineering · Pilani, Rajasthan</div>
+        <div class="meta">01/2018 — 06/2020</div>
+        <span class="gpa">GPA 9.11</span>
+      </div>
+      <div class="edu-card">
+        <h3>Pandit Deendayal Petroleum University</h3>
+        <div class="meta">Bachelor's Degree, Mechanical Engineering · Gandhinagar, Gujarat</div>
+        <div class="meta">01/2013 — 05/2017</div>
+        <span class="gpa">GPA 7.46</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">projects.dir</div>
+      <h2>Selected work</h2>
+    </div>
+    <div class="proj-grid reveal">
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div>
+            <div class="proj-title">Automated Mortgage Processing Pipeline</div>
+            <div class="proj-org">Infrrd · IDP Platform</div>
+          </div>
+          <span class="proj-tag">DAG orchestration</span>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Problem</div>
+          <p>Mortgage document review was largely manual — QC checks and downstream processing steps ran sequentially with heavy human intervention, stretching review time to a full day per file.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Approach</div>
+          <p>Modeled the end-to-end mortgage workflow as a DAG of processing stages, mapped dependencies with class and sequence diagrams before implementation, then automated QC review and orchestration so stages could run and hand off with minimal manual gating.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Result</div>
+          <p>Cut mortgage review time from <span class="metric">1 day to 1.5 hours</span> and reduced manual intervention across the pipeline by <span class="metric">80%</span>.</p>
+        </div>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">DAG workflows</span><span class="chip">System design</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div>
+            <div class="proj-title">Data Matching Module with TTL Caching</div>
+            <div class="proj-org">Infrrd · IDP Platform</div>
+          </div>
+          <span class="proj-tag">Performance</span>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Problem</div>
+          <p>Matching extracted document data against reference records was slow and error-prone, requiring significant manual correction to reach acceptable accuracy.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Approach</div>
+          <p>Architected a dedicated data matching module and layered in TTL-based caching to avoid redundant lookups and recomputation on repeated or near-duplicate matches.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Result</div>
+          <p>Reduced manual effort by <span class="metric">90%</span> and cut matching time by <span class="metric">70%</span>, meaningfully improving system response time.</p>
+        </div>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">Caching</span><span class="chip">Redis</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div>
+            <div class="proj-title">RAG-Based Document Q&amp;A Chatbot</div>
+            <div class="proj-org">Telaverge Communications</div>
+          </div>
+          <span class="proj-tag">GenAI / LLM</span>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Problem</div>
+          <p>Engineers regularly needed to dig through internal documentation manually to answer routine questions, which was slow and interrupted focused work.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Approach</div>
+          <p>Built a retrieval-augmented generation chatbot on Python and Flask, using a vector store to ground LLM responses in the actual document set rather than relying on model memory alone.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Result</div>
+          <p>Reduced manual document lookup effort by <span class="metric">70–85%</span>, giving engineers near-instant grounded answers.</p>
+        </div>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">LLMs</span><span class="chip">Chroma</span><span class="chip">RAG</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div>
+            <div class="proj-title">Regal — Automated Testing &amp; Deployment Platform</div>
+            <div class="proj-org">Telaverge Communications</div>
+          </div>
+          <span class="proj-tag">Internal platform</span>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Problem</div>
+          <p>Test execution, deployment orchestration, and reporting were fragmented across teams, with no shared platform to coordinate them consistently.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Approach</div>
+          <p>Engineered core platform features including a Busy Flag mechanism to prevent concurrent resource conflicts, and designed class/sequence diagrams for machine addition and infra profile creation to keep implementation aligned before build-out.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Result</div>
+          <p>Adopted across <span class="metric">5+ engineering teams</span>; upfront diagramming reduced implementation rework by <span class="metric">30%</span>.</p>
+        </div>
+        <div class="proj-stack">
+          <span class="chip">Python</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Helm</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div>
+            <div class="proj-title">Infra Provisioning &amp; Kubernetes Cluster Rollout</div>
+            <div class="proj-org">Telaverge Communications</div>
+          </div>
+          <span class="proj-tag">Infrastructure</span>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Problem</div>
+          <p>Provisioning cloud resources and validating cluster deployments was manual, making it hard to scale infrastructure changes reliably.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Approach</div>
+          <p>Ran a POC deploying a Kubernetes cluster across 7 machines using Kubespray to validate feasibility ahead of production rollout, then automated AWS resource provisioning with Terraform and streamlined operational tasks with Ansible.</p>
+        </div>
+        <div class="proj-block">
+          <div class="lbl">Result</div>
+          <p>Validated cluster approach before production commitment and automated provisioning of <span class="metric">25+ AWS resources</span>, improving deployment efficiency and scalability.</p>
+        </div>
+        <div class="proj-stack">
+          <span class="chip">Kubernetes</span><span class="chip">Kubespray</span><span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">AWS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">contact.sh</div>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-row"><span class="k">Email</span><span class="v copy-btn" data-copy="shreyas.tandel20@gmail.com">shreyas.tandel20@gmail.com</span></div>
+      <div class="contact-row"><span class="k">Phone</span><span class="v copy-btn" data-copy="+91 97376 28696">+91 97376 28696</span></div>
+      <div class="contact-row"><span class="k">LinkedIn</span><a class="v" href="https://linkedin.com/in/shreyastandel123" target="_blank" rel="noopener">/in/shreyastandel123</a></div>
+      <div class="contact-row"><span class="k">Location</span><span class="v">Bangalore, India</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Shreyas Tandel</p>
+    <p>built with care · exit code 0</p>
+  </div>
+</footer>
+
+<script>
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  ta.style.top = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  var original = btn.textContent;
+  btn.addEventListener('click', function(){
+    var text = btn.getAttribute('data-copy');
+    var label = 'copied ✓';
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(function(){
+        if(!fallbackCopy(text)){ label = 'select & copy manually'; }
+      });
+    } else {
+      if(!fallbackCopy(text)){ label = 'select & copy manually'; }
+    }
+
+    btn.textContent = label;
+    btn.classList.add('copied');
+    setTimeout(function(){
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+});
+
+document.querySelectorAll('.navlink').forEach(function(link){
+  link.addEventListener('click', function(){
+    var target = document.getElementById(link.getAttribute('data-target'));
+    if(target){
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+
+document.querySelectorAll('.cl-entry').forEach(function(entry){
+  entry.addEventListener('click', function(e){
+    entry.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.cl-org, .cl-role').forEach(function(el){
+  el.addEventListener('click', function(e){ e.stopPropagation(); });
+});
+
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
+
+</body>
+</html>
